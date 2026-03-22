@@ -1,0 +1,242 @@
+GITHUB DEPLOYMENT GUIDE
+=======================
+
+This guide helps you push the Supermarket Billing System to GitHub.
+
+STEP 1: INSTALL GIT (if not already installed)
+===============================================
+
+Option A - Windows Download
+---------------------------
+1. Go to: https://git-scm.com/download/win
+2. Download Git for Windows
+3. Run the installer and follow default options
+4. Restart your terminal/PowerShell
+
+Option B - Chocolatey (if installed)
+------------------------------------
+From Administrator PowerShell:
+  choco install git
+
+Option C - Verify Git Installation
+-----------------------------------
+After installation, run:
+  git --version
+
+Should show: git version X.X.X.windows.X
+
+
+STEP 2: CONFIGURE GIT (First time only)
+========================================
+
+Open PowerShell and run:
+
+  git config --global user.name "Your Name"
+  git config --global user.email "your.email@github.com"
+
+
+STEP 3: CREATE GITHUB REPOSITORY
+=================================
+
+1. Go to: https://github.com/new
+2. Repository name: SupermarketBilling
+3. Description: Complete Java console supermarket billing system
+4. Public or Private (your choice)
+5. DO NOT initialize with README (we have one)
+6. Click "Create repository"
+7. Copy the repository URL (looks like: https://github.com/username/SupermarketBilling.git)
+
+
+STEP 4: INITIALIZE LOCAL GIT REPOSITORY
+========================================
+
+Open PowerShell and navigate to the project:
+
+  cd "C:\Users\Kaushikan\Desktop\SupermarketBilling"
+
+Initialize git:
+
+  git init
+
+Add all files:
+
+  git add .
+
+Verify files added:
+
+  git status
+
+Create initial commit:
+
+  git commit -m "Initial commit: Complete supermarket billing system"
+
+Add remote repository (replace URL):
+
+  git remote add origin https://github.com/YourUsername/SupermarketBilling.git
+
+Rename branch to main (GitHub standard):
+
+  git branch -M main
+
+Push to GitHub:
+
+  git push -u origin main
+
+(You may be asked for GitHub credentials - enter your username/token)
+
+
+STEP 5: VERIFY ON GITHUB
+=========================
+
+1. Go to: https://github.com/YourUsername/SupermarketBilling
+2. Verify all files are there:
+   - Main.java ✓
+   - README.md ✓
+   - .gitignore ✓
+   - TEST_REPORT.txt ✓
+
+
+FUTURE UPDATES
+==============
+
+To push updates after making changes:
+
+  cd "C:\Users\Kaushikan\Desktop\SupermarketBilling"
+  git add .
+  git commit -m "Your commit message"
+  git push
+
+
+USING GITHUB PERSONAL ACCESS TOKEN (Recommended)
+=================================================
+
+If standard credentials don't work:
+
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token"
+3. Select scopes: repo (full control)
+4. Generate and copy the token
+5. When pushing, use token instead of password
+
+On Windows with credential manager:
+  - Right-click PowerShell as Administrator
+  - Use: git push origin main
+  - Enter token when prompted
+
+
+ALTERNATIVE: USE GITHUB DESKTOP
+================================
+
+If command line is difficult:
+
+1. Download: https://desktop.github.com/
+2. Install and open GitHub Desktop
+3. Sign in with your GitHub account
+4. Click "Add" → "Add Existing Repository"
+5. Select: C:\Users\Kaushikan\Desktop\SupermarketBilling
+6. Click "Publish repository"
+7. Choose Public/Private
+8. Click "Publish Repository"
+
+
+GIT COMMANDS QUICK REFERENCE
+=============================
+
+Initialize:              git init
+Add files:               git add .
+Check status:            git status
+Commit:                  git commit -m "message"
+Add remote:              git remote add origin URL
+Push:                    git push -u origin main
+Pull:                    git pull origin main
+View history:            git log
+Create branch:           git branch branch-name
+Switch branch:           git checkout branch-name
+
+
+TROUBLESHOOTING
+===============
+
+Error: "Git not found"
+→ Install Git from https://git-scm.com/download/win
+
+Error: "fatal: not a git repository"
+→ Run: git init
+→ Make sure you're in correct directory
+
+Error: "fatal: remote origin already exists"
+→ Remove: git remote remove origin
+→ Then: git remote add origin URL
+
+Error: "Authentication failed"
+→ Use personal access token instead of password
+→ Or: git config --global credential.helper wincred
+
+
+USEFUL LINKS
+============
+
+GitHub: https://github.com
+Git Tutorial: https://git-scm.com/book/en/v2
+GitHub Help: https://docs.github.com
+Personal Tokens: https://github.com/settings/tokens
+
+
+RECOMMENDED GITHUB ACTIONS
+==========================
+
+After pushing, enhance your repo:
+
+1. Add .gitignore ✓ (Already done)
+2. Add README.md ✓ (Already done)
+3. Add LICENSE
+   - Go to Settings → License → Choose License
+   - Recommended: MIT or Apache 2.0
+4. Add Topics
+   - Go to Settings → About
+   - Add: java, billing-system, console-app
+5. Enable Discussions
+   - Settings → Features → Enable Discussions
+6. Add Issues Template
+   - Create .github/ISSUE_TEMPLATE/bug_report.md
+
+
+FILES READY FOR GITHUB
+======================
+
+✓ Main.java              - Complete source code (650+ lines)
+✓ README.md              - Comprehensive documentation
+✓ .gitignore             - Git ignore patterns
+✓ TEST_REPORT.txt        - Test scenarios and verification
+✓ This setup guide       - GitHub_Setup_Guide.txt
+
+
+FINAL CHECKLIST
+===============
+
+Before first push:
+  ☐ Git installed and configured
+  ☐ GitHub account created
+  ☐ Repository created on GitHub
+  ☐ Local git initialized (git init)
+  ☐ All files added (git add .)
+  ☐ Initial commit created (git commit -m "...")
+  ☐ Remote origin added (git remote add origin)
+  ☐ Branch renamed to main (git branch -M main)
+  ☐ Files pushed successfully (git push -u origin main)
+  ☐ Verified on GitHub.com
+
+You're all set! 🚀
+
+
+COMMANDS TO RUN (Summary)
+=========================
+
+git init
+git add .
+git commit -m "Initial commit: Complete supermarket billing system"
+git remote add origin https://github.com/YourUsername/SupermarketBilling.git
+git branch -M main
+git push -u origin main
+
+Then enter your GitHub credentials when prompted!

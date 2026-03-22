@@ -1,0 +1,26 @@
+# Compiled class file
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build directories
+build/
+dist/
+target/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Test files (optional to ignore)
+test_*.txt
+test_*.ps1
+
+# Log files
+*.log
